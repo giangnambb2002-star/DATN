@@ -12,9 +12,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.datn.san_pham.model.SanPham;
+import com.example.datn.san_pham.dto.SanPhamDetailDTO;
 import com.example.datn.san_pham.service.SanPhamService;
 
 @RestController
@@ -29,11 +31,18 @@ public class SanPhamController {
         return sanPhamService.getAll();
     }
 
+    @GetMapping("/search")
+    public List<SanPham> searchAndFilter(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Integer idDanhMuc) {
+        return sanPhamService.searchAndFilter(keyword, idDanhMuc);
+    }
+
     @GetMapping("/{id}")
-    public ResponseEntity<SanPham> getById(@PathVariable Integer id) {
-        Optional<SanPham> sanPham = sanPhamService.getById(id);
-        if (sanPham.isPresent()) {
-            return ResponseEntity.ok(sanPham.get());
+    public ResponseEntity<SanPhamDetailDTO> getById(@PathVariable Integer id) {
+        Optional<SanPhamDetailDTO> sanPhamDetail = sanPhamService.getDetailById(id);
+        if (sanPhamDetail.isPresent()) {
+            return ResponseEntity.ok(sanPhamDetail.get());
         } else {
             return ResponseEntity.notFound().build();
         }
